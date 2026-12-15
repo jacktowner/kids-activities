@@ -1,10 +1,5 @@
 [
   {
-    "name": "British Museum",
-    "url": "https://www.britishmuseum.org/visit/family-visits",
-    "addedAt": "2026-08-04"
-  },
-  {
     "name": "Science Museum",
     "url": "https://www.sciencemuseum.org.uk/visit",
     "addedAt": "2026-08-04"
@@ -35,16 +30,6 @@
     "addedAt": "2026-08-04"
   },
   {
-    "name": "Serpentine Galleries",
-    "url": "https://www.serpentinegalleries.org/whats-on/",
-    "addedAt": "2026-08-04"
-  },
-  {
-    "name": "Imperial War Museums",
-    "url": "https://www.iwm.org.uk/events/family-activities-iwm-london",
-    "addedAt": "2026-08-04"
-  },
-  {
     "name": "Royal Museums Greenwich",
     "url": "https://www.rmg.co.uk/whats-on",
     "addedAt": "2026-08-04"
@@ -52,11 +37,6 @@
   {
     "name": "Horniman Museum and Gardens",
     "url": "https://www.horniman.ac.uk/whats-on/",
-    "addedAt": "2026-08-04"
-  },
-  {
-    "name": "Dulwich Picture Gallery",
-    "url": "https://www.dulwichpicturegallery.org.uk/whats-on/",
     "addedAt": "2026-08-04"
   },
   {
@@ -145,11 +125,6 @@
     "addedAt": "2026-08-04"
   },
   {
-    "name": "Walthamstow Wetlands",
-    "url": "https://walthamstowwetlands.com/",
-    "addedAt": "2026-08-04"
-  },
-  {
     "name": "Little Angel Theatre",
     "url": "https://www.littleangeltheatre.com/whats-on/",
     "addedAt": "2026-08-04"
@@ -185,19 +160,9 @@
     "addedAt": "2026-09-07"
   },
   {
-    "name": "Morden Hall Park",
-    "url": "https://www.nationaltrust.org.uk/visit/london/morden-hall-park/events",
-    "addedAt": "2026-09-07"
-  },
-  {
     "name": "Discover Hillingdon",
     "url": "https://discover.hillingdon.gov.uk/events",
     "addedAt": "2026-09-07"
-  },
-  {
-    "name": "Osterley Park and House",
-    "url": "https://www.nationaltrust.org.uk/visit/london/osterley-park-and-house/events",
-    "addedAt": "2026-09-14"
   },
   {
     "name": "Rose Theatre Kingston",
@@ -223,11 +188,6 @@
     "name": "City Kids Magazine",
     "url": "https://www.citykidsmagazine.co.uk/",
     "addedAt": "2026-09-20"
-  },
-  {
-    "name": "Eastbury Manor House",
-    "url": "https://www.nationaltrust.org.uk/visit/london/eastbury-manor-house/events",
-    "addedAt": "2026-10-12"
   },
   {
     "name": "Rich Mix",
@@ -333,5 +293,45 @@
     "name": "Riverside Studios",
     "url": "https://riversidestudios.co.uk/whats-on/",
     "addedAt": "2026-12-14"
+  },
+  {
+    "name": "Battersea Park Children's Zoo",
+    "url": "https://www.batterseaparkzoo.co.uk/whats-on/events/",
+    "addedAt": "2026-12-15"
+  },
+  {
+    "name": "Barnes Common",
+    "url": "https://barnescommon.org.uk/events/",
+    "addedAt": "2026-12-15"
+  },
+  {
+    "name": "Unicorn Theatre",
+    "url": "https://www.unicorntheatre.com/whats-on",
+    "addedAt": "2026-12-15"
+  },
+  {
+    "name": "Alexandra Palace",
+    "url": "https://www.alexandrapalace.com/whats-on/",
+    "addedAt": "2026-12-15"
+  },
+  {
+    "name": "Old Royal Naval College",
+    "url": "https://ornc.org/whats-on/",
+    "addedAt": "2026-12-15"
+  },
+  {
+    "name": "King's Cross",
+    "url": "https://www.kingscross.co.uk/whats-on",
+    "addedAt": "2026-12-15"
+  },
+  {
+    "name": "Somerset House",
+    "url": "https://www.somersethouse.org.uk/whats-on",
+    "addedAt": "2026-12-15"
+  },
+  {
+    "name": "Southwark Presents",
+    "url": "https://www.southwark.gov.uk/southwark-presents",
+    "addedAt": "2026-12-15"
   }
 ]

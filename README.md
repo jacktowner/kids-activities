@@ -68,7 +68,7 @@ npx tsx scripts/refresh-activities-gemini.ts --write --limit=15
 npx tsx scripts/discover-sources-gemini.ts --write
 ```
 
-They run from the system crontab, daily at 5am and Mondays at 4am respectively, and log to
+They run from the system crontab, daily at 8:30am and Mondays at 4am respectively, and log to
 `logs/`. New activities are saved as drafts and stay hidden until an admin publishes them.
 The discovery script doesn't commit its changes to `scripts/gemini-sources.json`.
 

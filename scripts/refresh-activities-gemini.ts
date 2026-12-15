@@ -49,6 +49,18 @@ function loadSources(): { name: string; url: string }[] {
   return raw.map(({ name, url }) => ({ name, url }));
 }
 
+// The free tier's daily quota runs out long before the end of the source list, so start
+// further along each day (wrapping round) to give every source a turn. Kept below the
+// 20 requests/day quota so consecutive days' windows overlap rather than leave gaps.
+const DAILY_SOURCE_STEP = 15;
+
+function rotateForToday<T>(sources: T[]): T[] {
+  if (sources.length === 0) return sources;
+  const dayNumber = Math.floor(Date.now() / 86_400_000);
+  const start = (dayNumber * DAILY_SOURCE_STEP) % sources.length;
+  return [...sources.slice(start), ...sources.slice(0, start)];
+}
+
 type GeminiActivity = {
   title: string;
   description: string;
@@ -109,8 +121,7 @@ const BROWSER_USER_AGENT =
 // verifying the requester is really Google (e.g. checking the source IP against
 // Google's published crawler ranges) — Science Museum and City Kids Magazine both
 // 403/405 the browser UA above but serve real content to this one. Sites with a
-// stricter check (British Museum, Dulwich Picture Gallery as of this writing) 403
-// this too and stay in the logged-and-skipped bucket below.
+// stricter check fail with this too and are logged and skipped below.
 const GOOGLEBOT_USER_AGENT = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
 
 async function fetchPageText(url: string): Promise<string | null> {
@@ -319,7 +330,8 @@ async function main() {
       log(`Would mark ${count} activities as expired.`);
     }
 
-    const SOURCES = loadSources();
+    const SOURCES = rotateForToday(loadSources());
+    log(`Starting from source: ${SOURCES[0]?.name ?? "(none)"}`);
     const existingTitles = await fetchExistingTitles(prisma);
     const existingLower = new Set(existingTitles.map((t) => t.toLowerCase()));
 

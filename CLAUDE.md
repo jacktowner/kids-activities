@@ -141,9 +141,11 @@ by the scripts themselves since cron's environment won't have it exported) via p
 project. Everything here works on the free tier by having the scripts do their own
 fetching instead of asking Gemini to browse.
 
-- `scripts/refresh-activities-gemini.ts` — runs daily at 5am
-  (`0 5 * * * cd ... && npx tsx scripts/refresh-activities-gemini.ts --write --limit=15`,
-  logs to `logs/gemini-refresh.log`). First flips any activity whose `endDate` has passed
+- `scripts/refresh-activities-gemini.ts` — runs daily at 8:30am
+  (`30 8 * * * cd ... && npx tsx scripts/refresh-activities-gemini.ts --write --limit=15`,
+  logs to `logs/gemini-refresh.log`) — after Gemini's daily quota resets at midnight
+  Pacific (8am UK). The quota doesn't cover the whole source list, so each day's run
+  starts 15 sources further along (`rotateForToday`). First flips any activity whose `endDate` has passed
   to `status: "expired"` (so it drops out of the public listing regardless of whether the
   rest of the run finds anything). Then fetches each URL in `scripts/gemini-sources.json`,
   strips it to plain text, and asks Gemini to extract real, non-expired, family-friendly
@@ -175,9 +177,10 @@ fetching instead of asking Gemini to browse.
   string — some sites' bot-blocking only string-matches the header rather than verifying
   the requester's IP is really Google's crawler, so this recovers a few otherwise-403/405
   sources (Science Museum, City Kids Magazine as of this writing) at the cost of the
-  script claiming to be a crawler it isn't. Sites with a stricter check (British Museum,
-  Dulwich Picture Gallery as of this writing) 403 that too and stay in the
-  logged-and-skipped bucket — treated as expected, not an error.
+  script claiming to be a crawler it isn't. Sites with a stricter check
+  still fail and are logged and skipped. Seven that always failed (British Museum, IWM,
+  Dulwich Picture Gallery, Serpentine, three National Trust houses) were removed from the
+  source list on 2026-12-15; don't re-add them or try to get past their bot checks.
   `discover-sources-gemini.ts`'s `validateCandidate` does not have this fallback, so a
   new source suggestion that needs it won't get auto-verified/added — add it to
   `gemini-sources.json` by hand as was done for City Kids Magazine.
