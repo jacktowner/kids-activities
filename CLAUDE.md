@@ -11,16 +11,12 @@ listings (create/edit/delete, mark as featured).
 ## Stack
 
 - Next.js 16.2.11, App Router, React 19.
-- Prisma 7 + Postgres (Neon), via `@prisma/adapter-neon` (Prisma 7 requires an adapter —
+- Prisma 7 + Postgres (Neon), via `@prisma/adapter-pg` (Prisma 7 requires an adapter —
   there is no `url` in the `datasource` block; the connection string is passed to the
   adapter instead). Originally SQLite (`@prisma/adapter-better-sqlite3`) for local-only
   development; migrated to Neon so the app could deploy on Vercel, whose serverless
-  functions have an ephemeral filesystem that can't host a SQLite file. Uses Neon's
-  serverless driver (`@neondatabase/serverless`, WebSocket-based) rather than plain
-  `@prisma/adapter-pg`, since that's the combo Vercel's own Neon marketplace integration is
-  built around. Node has no global `WebSocket` before v22 (Vercel's Node.js functions run
-  on Node 20), so `neonConfig.webSocketConstructor = ws` must be set before constructing
-  the adapter — see `src/lib/prisma.ts`. Every standalone script that builds its own
+  functions have an ephemeral filesystem that can't host a SQLite file. The adapter is
+  constructed in `src/lib/prisma.ts`. Every standalone script that builds its own
   `PrismaClient` (`prisma/seed.ts`, `scripts/*-gemini.ts`) repeats this same adapter setup,
   since none of them import `src/lib/prisma.ts`.
 - One Neon database is shared between local dev and Vercel (single `DATABASE_URL`, no
@@ -31,7 +27,7 @@ listings (create/edit/delete, mark as featured).
 - `npm run build` runs `prisma migrate deploy && next build` (not just `next build`) so
   schema migrations apply automatically on every Vercel deploy.
 - `DATABASE_URL` is Neon's **pooled** endpoint (`…-pooler…`). The app runtime uses it via
-  the serverless adapter, but the Prisma **CLI** must not: `prisma migrate deploy` takes a
+  `@prisma/adapter-pg`, but the Prisma **CLI** must not: `prisma migrate deploy` takes a
   session-level `pg_advisory_lock` that hangs through PgBouncer (`P1002`, "Timed out trying
   to acquire a postgres advisory lock"). So `prisma.config.ts` points the CLI at
   `DIRECT_URL` (same DB, host without `-pooler`) when set, falling back to `DATABASE_URL`.
