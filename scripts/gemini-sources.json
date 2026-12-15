@@ -223,5 +223,115 @@
     "name": "City Kids Magazine",
     "url": "https://www.citykidsmagazine.co.uk/",
     "addedAt": "2026-09-20"
+  },
+  {
+    "name": "Eastbury Manor House",
+    "url": "https://www.nationaltrust.org.uk/visit/london/eastbury-manor-house/events",
+    "addedAt": "2026-10-12"
+  },
+  {
+    "name": "Rich Mix",
+    "url": "https://richmix.org.uk/whats-on/",
+    "addedAt": "2026-10-12"
+  },
+  {
+    "name": "Lyric Hammersmith",
+    "url": "https://lyric.co.uk/whats-on/",
+    "addedAt": "2026-10-12"
+  },
+  {
+    "name": "Brent Council Events",
+    "url": "https://www.brent.gov.uk/events",
+    "addedAt": "2026-10-12"
+  },
+  {
+    "name": "London Borough of Sutton Events",
+    "url": "https://www.sutton.gov.uk/events",
+    "addedAt": "2026-10-12"
+  },
+  {
+    "name": "Gunnersbury Park and Museum",
+    "url": "https://www.visitgunnersbury.org/whats-on/",
+    "addedAt": "2026-10-19"
+  },
+  {
+    "name": "Deen City Farm",
+    "url": "https://www.deencityfarm.co.uk/whats-on/",
+    "addedAt": "2026-10-19"
+  },
+  {
+    "name": "London Borough of Barking and Dagenham Events",
+    "url": "https://www.lbbd.gov.uk/events",
+    "addedAt": "2026-10-19"
+  },
+  {
+    "name": "London Borough of Havering Events",
+    "url": "https://www.havering.gov.uk/events",
+    "addedAt": "2026-10-19"
+  },
+  {
+    "name": "Boston Manor House",
+    "url": "https://bostonmanorhouse.org/whats-on/",
+    "addedAt": "2026-11-02"
+  },
+  {
+    "name": "Kiln Theatre",
+    "url": "https://kilntheatre.com/whats-on/",
+    "addedAt": "2026-11-02"
+  },
+  {
+    "name": "Churchill Theatre Bromley",
+    "url": "https://trafalgartickets.com/churchill-theatre-bromley/en-GB/whats-on",
+    "addedAt": "2026-11-02"
+  },
+  {
+    "name": "Thames Chase Forest Centre",
+    "url": "https://www.thameschase.org.uk/news-events/events",
+    "addedAt": "2026-11-09"
+  },
+  {
+    "name": "Theatre Royal Stratford East",
+    "url": "https://www.stratfordeast.com/whats-on",
+    "addedAt": "2026-11-09"
+  },
+  {
+    "name": "London Borough of Bexley Events",
+    "url": "https://www.bexley.gov.uk/events",
+    "addedAt": "2026-11-09"
+  },
+  {
+    "name": "London Borough of Newham Events",
+    "url": "https://www.newham.gov.uk/events",
+    "addedAt": "2026-11-09"
+  },
+  {
+    "name": "London Borough of Hammersmith & Fulham Events",
+    "url": "https://www.lbhf.gov.uk/events",
+    "addedAt": "2026-11-16"
+  },
+  {
+    "name": "Royal Borough of Kingston upon Thames Events",
+    "url": "https://www.kingston.gov.uk/events",
+    "addedAt": "2026-11-16"
+  },
+  {
+    "name": "Valentines Mansion & Gardens",
+    "url": "https://www.valentinesmansion.com/whats-on",
+    "addedAt": "2026-11-16"
+  },
+  {
+    "name": "Kingston Heritage Service",
+    "url": "https://www.kingstonheritage.org.uk/whats-on",
+    "addedAt": "2026-12-14"
+  },
+  {
+    "name": "Bromley Council Events",
+    "url": "https://www.bromley.gov.uk/events",
+    "addedAt": "2026-12-14"
+  },
+  {
+    "name": "Riverside Studios",
+    "url": "https://riversidestudios.co.uk/whats-on/",
+    "addedAt": "2026-12-14"
   }
 ]
