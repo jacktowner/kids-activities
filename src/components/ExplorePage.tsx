@@ -9,6 +9,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { AccountNav } from "@/components/AccountNav";
 import type { Activity, ActivityFilters } from "@/types/activity";
 import { haversineKm } from "@/lib/distance";
+import { compareBySoonest, toLocalDateStr } from "@/lib/activity-dates";
 import { useShortlist } from "@/lib/shortlist";
 
 export type UserLocation = { lat: number; lng: number; label: string };
@@ -74,6 +75,7 @@ function sortActivities(
   shuffleSeed: number | null
 ) {
   let ordered: Activity[];
+  const today = toLocalDateStr(new Date());
   if (shuffleSeed !== null) {
     ordered = seededShuffle(activities, shuffleSeed);
   } else {
@@ -82,7 +84,7 @@ function sortActivities(
         case "name":
           return a.title.localeCompare(b.title);
         case "date":
-          return new Date(a.startDate).getTime() - new Date(b.startDate).getTime();
+          return compareBySoonest(a, b, today);
         case "price":
           return (a.isFree ? 0 : a.priceMin) - (b.isFree ? 0 : b.priceMin);
         case "subjects":

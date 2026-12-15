@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { ActivityFilters } from "@/types/activity";
 import type { UserLocation } from "@/components/ExplorePage";
+import { toLocalDateStr } from "@/lib/activity-dates";
 
 type CategoryCount = { category: string; count: number };
 
@@ -32,35 +33,26 @@ const CATEGORY_ICONS: Record<string, string> = {
   "Music & Drama": "🎭",
 };
 
-// Local date components, not toISOString (which is UTC-based and can shift the
-// calendar date by a day for UK users during BST, e.g. just after local midnight).
-function toDateStr(d: Date): string {
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
 // Sat/Sun of the coming weekend — if today is already Sunday, "this weekend" is
 // just today (Saturday's already passed), though a Sat-starting event still
 // matches via the API's endDate >= dateFrom check.
 function thisWeekendRange(): { from: string; to: string } {
   const now = new Date();
   const day = now.getDay(); // 0 = Sunday .. 6 = Saturday
-  if (day === 0) return { from: toDateStr(now), to: toDateStr(now) };
+  if (day === 0) return { from: toLocalDateStr(now), to: toLocalDateStr(now) };
 
   const saturday = new Date(now);
   saturday.setDate(now.getDate() + ((6 - day + 7) % 7));
   const sunday = new Date(saturday);
   sunday.setDate(saturday.getDate() + 1);
-  return { from: toDateStr(saturday), to: toDateStr(sunday) };
+  return { from: toLocalDateStr(saturday), to: toLocalDateStr(sunday) };
 }
 
 function next7DaysRange(): { from: string; to: string } {
   const now = new Date();
   const end = new Date(now);
   end.setDate(now.getDate() + 7);
-  return { from: toDateStr(now), to: toDateStr(end) };
+  return { from: toLocalDateStr(now), to: toLocalDateStr(end) };
 }
 
 export function FilterPanel({
